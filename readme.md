@@ -31,6 +31,32 @@ cmake ../src
 cmake --build . --config Release --parallel
 ```
 
+### macOS
+
+Prerequisites: Xcode Command Line Tools and CMake.
+
+```
+xcode-select --install
+brew install cmake
+```
+
+Follow the generic build steps above. This produces two app bundles:
+- `build/main/ysflight64_gl1.app`
+- `build/main/ysflight64_gl2.app`
+
+To create a DMG for distribution:
+```
+cmake --build . --target dmg
+```
+This ad-hoc signs all binaries and produces `build/main/YSFLIGHT.dmg`.
+
+Note: Since the app is not signed with an Apple Developer certificate, macOS Gatekeeper
+will block it on other machines with _"file is damaged and cannot be opened"_.
+Users can bypass this with:
+```
+xattr -cr ysflight64_gl1.app
+```
+
 The first line of code was written in 1998.  I re-used lines from my C library that I wrote between 1998 and 1996.  I also had a distrust on C++ Standard Template Library then.  So, you see many C-like code in C++.  Also my public library has many functionality that can be covered by C++ Standard Template Library.  I'm gradually making my public library inter-operable with Standard Template Library, but not fully done, and that's not my priority now.
 
 Also bigger mess came from the experimental support for iOS.  I had to re-write my GUI library for fully concurrent mode.

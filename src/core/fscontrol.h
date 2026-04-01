@@ -168,6 +168,9 @@ enum FSBUTTONFUNCTION
 
 	FSBTF_SWITCHVIEWTARGET,              // Switch view target
 
+	FSBTF_TOGGLELIVEMAP,                 // Toggle Live Map
+	FSBTF_LIVEMAPZOOM,                   // Live Map Zoom (Shift=out)
+
 FSBTF_NUMBUTTONFUNCTION
 };
 
